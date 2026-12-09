@@ -24,9 +24,6 @@
     --gold: #f59e0b;
     --border: #e2e8f0;
     --soft: #f8fafc;
-    --notice-bg: #fefce8;
-    --notice-border: #fde047;
-    --notice-fg: #854d0e;
     --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
     --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
     --nav-bg: rgba(255, 255, 255, 0.85);
@@ -46,9 +43,6 @@
       --accent-border: rgba(251, 113, 133, 0.4);
       --border: #1e293b;
       --soft: #162332;
-      --notice-bg: rgba(234, 179, 8, 0.12);
-      --notice-border: rgba(234, 179, 8, 0.35);
-      --notice-fg: #fde047;
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
       --shadow-md: 0 12px 30px -5px rgba(0, 0, 0, 0.5);
       --nav-bg: rgba(17, 28, 40, 0.85);
@@ -331,64 +325,6 @@
     font-weight: 700;
   }
 
-  /* 連結與 QR Code 區塊 */
-  .link-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: var(--soft);
-    border: 1px dashed var(--primary);
-    border-radius: 16px;
-    padding: 1.25rem;
-    text-align: center;
-    margin-top: .8rem;
-  }
-  .url-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: .5rem .9rem;
-    border-radius: 10px;
-    margin-bottom: .75rem;
-    box-shadow: var(--shadow-sm);
-  }
-  .copy-btn {
-    background: var(--primary-light);
-    color: var(--primary);
-    border: none;
-    border-radius: 6px;
-    padding: .25rem .6rem;
-    font-size: .82rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all .15s ease;
-  }
-  .copy-btn:hover { background: var(--primary); color: #fff; }
-  .qr-frame {
-    position: relative;
-    padding: .75rem;
-    background: #fff;
-    border-radius: 18px;
-    border: 3px solid var(--primary);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-    margin: .5rem auto .3rem;
-  }
-  .qr-frame img {
-    display: block;
-    width: 210px;
-    height: 210px;
-    border-radius: 8px;
-  }
-  .qr-hint {
-    font-size: .84rem;
-    color: var(--fg-muted);
-    margin: .4rem 0 0;
-  }
-
   /* 列表美化 (適用人員 & 考前重點) */
   .bullet-list {
     list-style: none;
@@ -654,7 +590,6 @@
 
 <nav id="navbar">
   <a href="#law">📜 依據</a>
-  <a href="#link">🔗 課程連結</a>
   <a href="#who">👥 適用人員</a>
   <a href="#pass">🎯 通過條件</a>
   <a href="#step">🪜 操作步驟</a>
@@ -679,21 +614,6 @@
       <p>（一）查詢達成情形：請至「臺南市政府教育局資訊組長業務專區」（<a href="https://tnit.tn.edu.tw/index.php" target="_blank" rel="noopener">https://tnit.tn.edu.tw/index.php</a>）登入查詢貴校教職員工資安3小時教育訓練時數達成情形。</p>
       <p>（二）通知補訓作業：請彙整尚未完成3小時研習時數之同仁名單，並儘速通知其於115年12月31日（星期四）前完成相關資安研習課程，以利達成年度訓練規定。</p>
       <p>三、線上研習可多加利用「愛課網」、「e等公務園+學習平臺」或「教育部磨課師平臺」等平臺之資安相關課程。如有系統操作或業務疑問，請逕洽本局資訊中心承辦人員。</p>
-    </div>
-  </section>
-
-  <section id="link">
-    <h2>🔗 課程連結與 QR Code</h2>
-    <p>按右上角「登入」，輸入 <strong>OpenID</strong> 帳號密碼，報名課程後即可開始上課。</p>
-    <div class="link-card">
-      <div class="url-pill">
-        <a id="course-url" href="https://icourse.tn.edu.tw/info/10000686" target="_blank" rel="noopener">https://icourse.tn.edu.tw/info/10000686</a>
-        <button class="copy-btn" type="button" onclick="copyUrl()">複製網址</button>
-      </div>
-      <div class="qr-frame">
-        <img alt="課程 QR Code" src="data:image/png;base64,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">
-      </div>
-      <p class="qr-hint">📱 手機掃描 QR Code 亦可直接開啟課程頁面</p>
     </div>
   </section>
 
@@ -937,17 +857,6 @@
 </footer>
 
 <script>
-  // 複製網址功能
-  function copyUrl() {
-    const url = document.getElementById('course-url').textContent;
-    navigator.clipboard.writeText(url).then(() => {
-      const btn = document.querySelector('.copy-btn');
-      const orig = btn.textContent;
-      btn.textContent = '✓ 已複製！';
-      setTimeout(() => btn.textContent = orig, 1800);
-    });
-  }
-
   // 切換考前練習模式（隱藏/顯示答案）
   function togglePractice() {
     const isPractice = document.body.classList.toggle('practice-mode');
