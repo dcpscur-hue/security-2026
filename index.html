@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
 <meta name="robots" content="noindex,nofollow">
 <title>115年資安研習過關指南｜大橋國小</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
     --soft: #f8fafc;
     --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
     --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-    --nav-bg: rgba(255, 255, 255, 0.85);
+    --nav-bg: rgba(255, 255, 255, 0.9);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -45,18 +45,26 @@
       --soft: #162332;
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
       --shadow-md: 0 12px 30px -5px rgba(0, 0, 0, 0.5);
-      --nav-bg: rgba(17, 28, 40, 0.85);
+      --nav-bg: rgba(17, 28, 40, 0.9);
     }
   }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
+  html, body {
     margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+  }
+  body {
     background: var(--bg);
     color: var(--fg);
-    font: 16.5px/1.8 "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    font: 16px/1.75 "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
+    word-break: break-word;
+    overflow-wrap: break-word;
   }
 
   /* 閱讀進度條 */
@@ -77,7 +85,7 @@
     background: radial-gradient(circle at 20% 20%, #0e7490 0%, #083344 55%, #041d29 100%);
     color: #fff;
     text-align: center;
-    padding: 3.5rem 1.25rem 3rem;
+    padding: 2.75rem 1rem 2.4rem;
   }
   header::before {
     content: "";
@@ -92,7 +100,7 @@
   header::after {
     content: "";
     position: absolute;
-    width: 320px; height: 320px;
+    width: 280px; height: 280px;
     background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 70%);
     top: -100px; right: -80px;
     pointer-events: none;
@@ -106,28 +114,28 @@
   .badge-top {
     display: inline-flex;
     align-items: center;
-    gap: .4rem;
+    gap: .35rem;
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.2);
     backdrop-filter: blur(8px);
-    padding: .3rem .95rem;
+    padding: .28rem .85rem;
     border-radius: 99px;
-    font-size: .88rem;
-    letter-spacing: .04em;
+    font-size: .84rem;
+    letter-spacing: .03em;
     color: #bae6fd;
-    margin-bottom: .9rem;
+    margin-bottom: .75rem;
   }
   .ico-wrap {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 4.5rem; height: 4.5rem;
-    border-radius: 22px;
+    width: 4rem; height: 4rem;
+    border-radius: 20px;
     background: linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05));
     border: 1px solid rgba(255,255,255,0.25);
     box-shadow: 0 12px 24px rgba(0,0,0,0.25);
-    font-size: 2.5rem;
-    margin-bottom: .6rem;
+    font-size: 2.2rem;
+    margin-bottom: .5rem;
     animation: float 4s ease-in-out infinite;
   }
   @keyframes float {
@@ -135,8 +143,8 @@
     50% { transform: translateY(-5px); }
   }
   header h1 {
-    margin: .3rem 0 .4rem;
-    font-size: clamp(1.75rem, 6vw, 2.55rem);
+    margin: .25rem 0 .35rem;
+    font-size: clamp(1.65rem, 6.5vw, 2.5rem);
     font-weight: 900;
     letter-spacing: .02em;
     line-height: 1.25;
@@ -145,23 +153,23 @@
   .sub-meta {
     margin: 0;
     color: #cbd5e1;
-    font-size: .95rem;
+    font-size: .92rem;
   }
 
   /* 數據關鍵指標 */
   .stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: .75rem;
-    max-width: 28rem;
-    margin: 1.5rem auto 1.2rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .55rem;
+    max-width: 26rem;
+    margin: 1.3rem auto 1rem;
   }
   .stats div {
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.18);
     backdrop-filter: blur(10px);
-    border-radius: 16px;
-    padding: .75rem .5rem;
+    border-radius: 14px;
+    padding: .65rem .35rem;
     transition: transform .2s ease, background .2s ease;
   }
   .stats div:hover {
@@ -170,14 +178,14 @@
   }
   .stats b {
     display: block;
-    font-size: 1.65rem;
+    font-size: clamp(1.35rem, 5vw, 1.65rem);
     font-weight: 900;
     color: #fde047;
     line-height: 1.2;
-    margin-bottom: .15rem;
+    margin-bottom: .1rem;
   }
   .stats span {
-    font-size: .85rem;
+    font-size: .8rem;
     color: #e2e8f0;
   }
 
@@ -187,20 +195,21 @@
     border: 1px solid rgba(251, 191, 36, 0.35);
     color: #fef08a;
     border-radius: 10px;
-    padding: .35rem .9rem;
-    font-size: .92rem;
-    margin: .2rem 0 1.35rem;
+    padding: .35rem .8rem;
+    font-size: .88rem;
+    margin: .15rem 0 1.2rem;
   }
 
   .go {
     display: inline-flex;
     align-items: center;
-    gap: .5rem;
+    justify-content: center;
+    gap: .45rem;
     background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
     color: #0f172a;
     border-radius: 99px;
-    padding: .85rem 2.1rem;
-    font-size: 1.05rem;
+    padding: .8rem 1.9rem;
+    font-size: 1.02rem;
     font-weight: 900;
     text-decoration: none;
     box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
@@ -212,32 +221,37 @@
     filter: brightness(1.04);
   }
 
-  /* 懸浮導覽列 */
+  /* 懸浮導覽列（手機版可順暢左右滑動，不撐破畫面） */
   nav {
     position: sticky;
     top: 0;
+    width: 100%;
     background: var(--nav-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     display: flex;
-    gap: .45rem;
+    gap: .4rem;
     overflow-x: auto;
-    padding: .65rem .85rem;
+    -webkit-overflow-scrolling: touch;
+    padding: .6rem .75rem;
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-sm);
     z-index: 50;
-    justify-content: safe center;
     scrollbar-width: none;
   }
   nav::-webkit-scrollbar { display: none; }
+  @media (min-width: 720px) {
+    nav { justify-content: center; }
+  }
   nav a {
+    flex: 0 0 auto;
     white-space: nowrap;
     background: var(--soft);
     color: var(--fg-muted);
     border: 1px solid var(--border);
     border-radius: 99px;
-    padding: .3rem .9rem;
-    font-size: .9rem;
+    padding: .32rem .85rem;
+    font-size: .88rem;
     font-weight: 500;
     text-decoration: none;
     transition: all .2s ease;
@@ -254,49 +268,51 @@
 
   /* 主要內容容器 */
   main {
+    width: 100%;
     max-width: 48rem;
-    margin: 1.25rem auto 2.5rem;
-    padding: 0 1rem;
+    margin: 1rem auto 2.5rem;
+    padding: 0 .75rem;
   }
   section {
+    width: 100%;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 1.5rem 1.6rem 1.7rem;
-    margin: 1.25rem 0;
+    border-radius: 18px;
+    padding: 1.25rem 1.15rem 1.4rem;
+    margin: 1rem 0;
     box-shadow: var(--shadow-md);
-    scroll-margin-top: 4.5rem;
-    transition: transform .2s ease;
+    scroll-margin-top: 4.2rem;
   }
-  @media (max-width: 600px) {
-    section { padding: 1.25rem 1.15rem 1.4rem; border-radius: 16px; }
+  @media (min-width: 600px) {
+    main { padding: 0 1rem; margin-top: 1.25rem; }
+    section { padding: 1.5rem 1.6rem 1.7rem; border-radius: 20px; margin: 1.25rem 0; }
   }
 
   h2 {
     display: flex;
     align-items: center;
-    gap: .55rem;
-    margin: 0 0 1rem;
-    padding-bottom: .65rem;
+    gap: .5rem;
+    margin: 0 0 .9rem;
+    padding-bottom: .6rem;
     border-bottom: 2px solid var(--primary-light);
     color: var(--primary);
-    font-size: 1.32rem;
+    font-size: 1.25rem;
     font-weight: 900;
     line-height: 1.35;
   }
   h3 {
     color: var(--primary);
-    font-size: 1.1rem;
+    font-size: 1.06rem;
     font-weight: 700;
-    margin: 1.35rem 0 .65rem;
+    margin: 1.2rem 0 .55rem;
   }
-  p { margin: .65rem 0; }
+  p { margin: .6rem 0; }
   a {
     color: var(--primary);
     font-weight: 500;
     text-decoration-thickness: 1.5px;
     text-underline-offset: 3px;
-    overflow-wrap: anywhere;
+    word-break: break-all;
   }
   a:hover { opacity: .85; }
 
@@ -306,8 +322,8 @@
     border: 1px solid var(--border);
     border-left: 4px solid var(--primary);
     border-radius: 12px;
-    padding: 1rem 1.2rem;
-    margin-top: 1.2rem;
+    padding: .95rem 1rem;
+    margin-top: 1.1rem;
   }
   .doc-box h3 {
     margin-top: 0;
@@ -317,10 +333,10 @@
     flex-wrap: wrap;
   }
   .doc-tag {
-    font-size: .78rem;
+    font-size: .76rem;
     background: var(--primary-light);
     color: var(--primary);
-    padding: .15rem .55rem;
+    padding: .15rem .5rem;
     border-radius: 6px;
     font-weight: 700;
   }
@@ -329,59 +345,69 @@
   .bullet-list {
     list-style: none;
     padding: 0;
-    margin: .5rem 0 0;
+    margin: .4rem 0 0;
   }
   .bullet-list li {
     position: relative;
-    padding: .45rem 0 .45rem 1.65rem;
+    padding: .45rem 0 .45rem 1.55rem;
     border-bottom: 1px dashed var(--border);
   }
   .bullet-list li:last-child { border-bottom: none; }
   .bullet-list li::before {
     content: "✦";
     position: absolute;
-    left: .15rem;
+    left: .1rem;
     top: .45rem;
     color: var(--primary);
-    font-size: .95rem;
+    font-size: .92rem;
   }
 
-  /* 表格美化 */
-  .table-wrap {
-    overflow-x: auto;
+  /* 通過條件卡片列表（手機版自動上下堆疊，絕不橫向溢出） */
+  .cond-list {
+    display: grid;
+    gap: .65rem;
+  }
+  .cond-item {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    background: var(--soft);
     border: 1px solid var(--border);
     border-radius: 12px;
+    padding: .75rem .95rem;
   }
-  table {
-    border-collapse: collapse;
-    width: 100%;
-  }
-  td, th {
-    border-bottom: 1px solid var(--border);
-    padding: .75rem 1rem;
-    text-align: left;
-  }
-  tr:last-child td, tr:last-child th { border-bottom: none; }
-  th {
-    background: var(--soft);
+  .cond-label {
     color: var(--primary);
     font-weight: 700;
-    white-space: nowrap;
-    width: 30%;
+    font-size: .95rem;
+  }
+  .cond-val {
+    color: var(--fg);
+    font-size: .98rem;
+  }
+  @media (min-width: 520px) {
+    .cond-item {
+      flex-direction: row;
+      align-items: center;
+      gap: 1rem;
+    }
+    .cond-label {
+      flex: 0 0 8.5rem;
+    }
   }
 
   /* 操作步驟時間軸 */
   ol.steps {
     list-style: none;
     padding: 0;
-    margin: .5rem 0 0;
+    margin: .4rem 0 0;
     counter-reset: s;
     position: relative;
   }
   ol.steps::before {
     content: "";
     position: absolute;
-    left: 1.02rem;
+    left: .95rem;
     top: 1rem;
     bottom: 1.2rem;
     width: 2px;
@@ -390,23 +416,23 @@
   ol.steps li {
     counter-increment: s;
     position: relative;
-    padding: .45rem 0 .45rem 2.9rem;
-    margin: .45rem 0;
+    padding: .4rem 0 .4rem 2.65rem;
+    margin: .4rem 0;
   }
   ol.steps li::before {
     content: counter(s);
     position: absolute;
     left: 0;
     top: .42rem;
-    width: 2.1rem;
-    height: 2.1rem;
-    line-height: 2.1rem;
+    width: 1.95rem;
+    height: 1.95rem;
+    line-height: 1.95rem;
     text-align: center;
     border-radius: 50%;
     background: var(--primary);
     color: #fff;
     font-weight: 900;
-    font-size: .95rem;
+    font-size: .9rem;
     box-shadow: 0 3px 8px var(--primary-glow);
   }
   @media (prefers-color-scheme: dark) {
@@ -417,10 +443,11 @@
     background: var(--accent-bg);
     color: var(--accent);
     border: 1px solid var(--accent-border);
-    padding: .1rem .5rem;
+    padding: .15rem .5rem;
     border-radius: 6px;
     font-weight: 700;
-    font-size: .92rem;
+    font-size: .88rem;
+    margin-top: .25rem;
   }
 
   /* 測驗題目區 */
@@ -432,18 +459,18 @@
     gap: .6rem;
     background: var(--soft);
     border: 1px solid var(--border);
-    padding: .7rem 1rem;
+    padding: .7rem .9rem;
     border-radius: 12px;
     margin-bottom: 1rem;
   }
-  .quiz-toolbar p { margin: 0; font-size: .92rem; color: var(--fg-muted); }
+  .quiz-toolbar p { margin: 0; font-size: .9rem; color: var(--fg-muted); }
   .toggle-ans-btn {
     background: var(--card);
     color: var(--primary);
     border: 1px solid var(--primary);
     border-radius: 99px;
-    padding: .35rem .95rem;
-    font-size: .88rem;
+    padding: .35rem .9rem;
+    font-size: .86rem;
     font-weight: 700;
     cursor: pointer;
     transition: all .2s ease;
@@ -460,18 +487,18 @@
     display: inline-block;
     background: var(--primary-light);
     color: var(--primary);
-    padding: .25rem .85rem;
+    padding: .25rem .8rem;
     border-radius: 8px;
-    font-size: 1.02rem;
+    font-size: .98rem;
     font-weight: 900;
-    margin: 1.2rem 0 .6rem;
+    margin: 1.1rem 0 .55rem;
   }
   .q-card {
     background: var(--soft);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: .85rem 1.05rem;
-    margin: .75rem 0;
+    padding: .8rem .95rem;
+    margin: .65rem 0;
   }
   .q {
     margin: 0;
@@ -484,7 +511,7 @@
   .o {
     list-style: none;
     padding: 0;
-    margin: .6rem 0 0;
+    margin: .55rem 0 0;
     display: grid;
     gap: .4rem;
   }
@@ -492,8 +519,8 @@
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: .45rem .85rem;
-    font-size: .96rem;
+    padding: .45rem .8rem;
+    font-size: .95rem;
     transition: all .2s ease;
   }
   .o li.a {
@@ -518,34 +545,39 @@
   }
   body.practice-mode .o li.a .chk { visibility: hidden; }
 
-  /* 通過名單網格 */
+  /* 通過名單網格（嚴格限制寬度在螢幕內，完全置中對齊） */
   .names-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: .55rem;
-    margin-top: .8rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .45rem;
+    width: 100%;
+    margin-top: .75rem;
   }
   .names-grid div {
+    min-width: 0;
     text-align: center;
     background: var(--soft);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: .55rem .4rem;
+    padding: .55rem .2rem;
+    font-size: clamp(.88rem, 3.6vw, 1rem);
     font-weight: 500;
-    letter-spacing: .08em;
-    transition: transform .15s ease, border-color .15s ease;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .names-grid div:hover {
-    transform: translateY(-2px);
-    border-color: var(--primary);
+  @media (min-width: 480px) {
+    .names-grid { gap: .6rem; }
+    .names-grid div { padding: .6rem .4rem; letter-spacing: .08em; }
   }
 
   /* 頁尾 */
   footer {
     text-align: center;
-    padding: 1.5rem 1rem 2.5rem;
+    padding: 1.25rem 1rem 2.5rem;
     color: var(--fg-muted);
-    font-size: .92rem;
+    font-size: .9rem;
   }
   .back-top {
     display: inline-block;
@@ -630,21 +662,19 @@
 
   <section id="pass">
     <h2>🎯 通過條件</h2>
-    <div class="table-wrap">
-      <table>
-        <tr>
-          <th>⏱️ 閱讀時數</th>
-          <td>累積 <strong>180 分鐘以上</strong>（資安通識 2 小時＋社交工程 1 小時）</td>
-        </tr>
-        <tr>
-          <th>💯 測驗成績</th>
-          <td><strong>80 分以上</strong>（共 20 題，每題 5 分）</td>
-        </tr>
-        <tr>
-          <th>📋 滿意度調查</th>
-          <td>上完課後請協助填寫</td>
-        </tr>
-      </table>
+    <div class="cond-list">
+      <div class="cond-item">
+        <div class="cond-label">⏱️ 閱讀時數</div>
+        <div class="cond-val">累積 <strong>180 分鐘以上</strong>（資安通識 2 小時＋社交工程 1 小時）</div>
+      </div>
+      <div class="cond-item">
+        <div class="cond-label">💯 測驗成績</div>
+        <div class="cond-val"><strong>80 分以上</strong>（共 20 題，每題 5 分）</div>
+      </div>
+      <div class="cond-item">
+        <div class="cond-label">📋 滿意度調查</div>
+        <div class="cond-val">上完課後請協助填寫</div>
+      </div>
     </div>
   </section>
 
@@ -656,7 +686,7 @@
       <li>點「開始上課」，觀看<strong>資安通識 2 小時</strong>課程。</li>
       <li>觀看<strong>社交工程 1 小時</strong>課程。</li>
       <li>完成「隨堂測驗」。</li>
-      <li>按「送出答案，結束測驗」。<span class="warn-inline">⚠️ 不要按右上角的 X，答案不會儲存</span></li>
+      <li>按「送出答案，結束測驗」。<br><span class="warn-inline">⚠️ 不要按右上角的 X，答案不會儲存</span></li>
       <li>填寫研習滿意度調查表。</li>
       <li>確認顯示<strong>「已通過」</strong>即大功告成！</li>
     </ol>
