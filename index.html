@@ -26,7 +26,7 @@
     --soft: #f8fafc;
     --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
     --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
-    --nav-bg: rgba(255, 255, 255, 0.9);
+    --nav-bg: rgba(255, 255, 255, 0.92);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -45,7 +45,7 @@
       --soft: #162332;
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
       --shadow-md: 0 12px 30px -5px rgba(0, 0, 0, 0.5);
-      --nav-bg: rgba(17, 28, 40, 0.9);
+      --nav-bg: rgba(17, 28, 40, 0.92);
     }
   }
 
@@ -85,7 +85,7 @@
     background: radial-gradient(circle at 20% 20%, #0e7490 0%, #083344 55%, #041d29 100%);
     color: #fff;
     text-align: center;
-    padding: 2.75rem 1rem 2.4rem;
+    padding: 2.5rem 1rem 2.2rem;
   }
   header::before {
     content: "";
@@ -221,7 +221,7 @@
     filter: brightness(1.04);
   }
 
-  /* 懸浮導覽列（手機版可順暢左右滑動，不撐破畫面） */
+  /* 快速導覽列：手機版 4×2 整齊網格，一目瞭然免左右滑動！ */
   nav {
     position: sticky;
     top: 0;
@@ -229,41 +229,59 @@
     background: var(--nav-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    display: flex;
-    gap: .4rem;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: .6rem .75rem;
     border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-sm);
     z-index: 50;
-    scrollbar-width: none;
+    padding: .55rem .65rem;
   }
-  nav::-webkit-scrollbar { display: none; }
-  @media (min-width: 720px) {
-    nav { justify-content: center; }
+  .nav-inner {
+    max-width: 48rem;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .38rem;
   }
   nav a {
-    flex: 0 0 auto;
-    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .2rem;
+    min-width: 0;
     background: var(--soft);
     color: var(--fg-muted);
     border: 1px solid var(--border);
-    border-radius: 99px;
-    padding: .32rem .85rem;
-    font-size: .88rem;
-    font-weight: 500;
+    border-radius: 10px;
+    padding: .38rem .2rem;
+    font-size: clamp(.76rem, 3.2vw, .88rem);
+    font-weight: 600;
     text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     transition: all .2s ease;
   }
   nav a:hover, nav a.active {
     background: var(--primary);
     color: #fff;
     border-color: var(--primary);
-    box-shadow: 0 3px 10px var(--primary-glow);
+    box-shadow: 0 2px 8px var(--primary-glow);
   }
   @media (prefers-color-scheme: dark) {
     nav a:hover, nav a.active { color: #09111a; font-weight: 700; }
+  }
+  /* 平板與電腦版恢復為單排 8 顆膠囊按鈕 */
+  @media (min-width: 720px) {
+    nav { padding: .65rem 1rem; }
+    .nav-inner {
+      display: flex;
+      justify-content: center;
+      gap: .5rem;
+    }
+    nav a {
+      border-radius: 99px;
+      padding: .34rem .95rem;
+      font-size: .9rem;
+    }
   }
 
   /* 主要內容容器 */
@@ -281,11 +299,11 @@
     padding: 1.25rem 1.15rem 1.4rem;
     margin: 1rem 0;
     box-shadow: var(--shadow-md);
-    scroll-margin-top: 4.2rem;
+    scroll-margin-top: 5.8rem;
   }
-  @media (min-width: 600px) {
+  @media (min-width: 720px) {
     main { padding: 0 1rem; margin-top: 1.25rem; }
-    section { padding: 1.5rem 1.6rem 1.7rem; border-radius: 20px; margin: 1.25rem 0; }
+    section { padding: 1.5rem 1.6rem 1.7rem; border-radius: 20px; margin: 1.25rem 0; scroll-margin-top: 4.2rem; }
   }
 
   h2 {
@@ -362,7 +380,7 @@
     font-size: .92rem;
   }
 
-  /* 通過條件卡片列表（手機版自動上下堆疊，絕不橫向溢出） */
+  /* 通過條件卡片列表 */
   .cond-list {
     display: grid;
     gap: .65rem;
@@ -545,7 +563,7 @@
   }
   body.practice-mode .o li.a .chk { visibility: hidden; }
 
-  /* 通過名單網格（嚴格限制寬度在螢幕內，完全置中對齊） */
+  /* 通過名單網格 */
   .names-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -621,14 +639,16 @@
 </header>
 
 <nav id="navbar">
-  <a href="#law">📜 依據</a>
-  <a href="#who">👥 適用人員</a>
-  <a href="#pass">🎯 通過條件</a>
-  <a href="#step">🪜 操作步驟</a>
-  <a href="#k1">🛡️ 資安重點</a>
-  <a href="#k2">🎣 社交工程</a>
-  <a href="#quiz">📝 題目答案</a>
-  <a href="#list">🏅 通過名單</a>
+  <div class="nav-inner">
+    <a href="#law">📜 依據</a>
+    <a href="#who">👥 適用人員</a>
+    <a href="#pass">🎯 通過條件</a>
+    <a href="#step">🪜 操作步驟</a>
+    <a href="#k1">🛡️ 資安重點</a>
+    <a href="#k2">🎣 社交工程</a>
+    <a href="#quiz">📝 題目答案</a>
+    <a href="#list">🏅 通過名單</a>
+  </div>
 </nav>
 
 <main>
@@ -906,7 +926,7 @@
 
     let current = '';
     sections.forEach(sec => {
-      if (scrollTop >= sec.offsetTop - 130) {
+      if (scrollTop >= sec.offsetTop - 150) {
         current = sec.getAttribute('id');
       }
     });
